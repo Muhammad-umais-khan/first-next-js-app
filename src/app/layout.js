@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -18,11 +19,33 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-slate-50">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen`}
       >
+     <header className="capitalize p-4 bg-slate-900 text-lg text-slate-100  flex justify-between px-10 items-center border-b border-slate-800">
+      <h1>Airosoft webapp</h1>
+      <ul className=' w-68 flex justify-between'><nav className="flex gap-6">
+    <Link href="/" className=" hover:text-indigo-400 transition-colors duration-300">
+    home
+  </Link>
+  
+    <Link href="/about" className="hover:text-indigo-400 transition-colors duration-300">
+    about Me
+  </Link>
+  
+    <Link href="/about/contact" className=" hover:text-indigo-400 transition-colors duration-300">
+    contact Me
+  </Link>
+</nav>
+      </ul>
+    </header>
+      <main className="flex-1">
         {children}
+      </main>
+      <footer className="p-4 bg-slate-900 text-slate-400 text-sm text-center border-t border-slate-800">
+        © 2025 My Next App
+      </footer>
       </body>
     </html>
   );
